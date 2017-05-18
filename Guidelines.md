@@ -19,7 +19,7 @@ The source code is located in the `src` folder. It is organised as follows:
 - `imf`: inscore xml export format (unfinished and obsolete)
 - `libmapping`: the mappings library
 - `mobile`: android and iOS specific files
-- `QArchive`: the archive utility
+- `QArchive`: the INScore archive utility
 
 ------------------------
 ### INScore architecture

@@ -4,12 +4,12 @@ Compiling the INScore project
 
 The INScore project depends on external libraries:
  - the Qt framework version 5.3 or later (see https://www.qt.io/)
- - the GuidoEngine version 1.60 or greater (see http://guidolib.sourceforge.net)
- - the GuidoAR version 1.00 or greater (see http://guidolib.sourceforge.net)
+ - the GuidoEngine version 1.60 or greater (see https://github.com/grame-cncm/guidolib)
+ - the GuidoAR version 1.00 or greater (see https://github.com/grame-cncm/guidolib)
  - the libmicrohttpd library (see https://www.gnu.org/software/libmicrohttpd/)
  - the oscpack library (included in the INScore repository)
  - optionally: 
-     - the MusicXML library  (see http://libmusicxml.sourceforge.net) when you want to support the MusicXMl format.
+     - the MusicXML library  (see https://github.com/grame-cncm/libmusicxml) when you want to support the MusicXMl format.
 
 The present document describes how to compile the INScore project. 
 It is organized as follows:
@@ -42,7 +42,7 @@ libmicrohttpd is (not yet) required for windows (yet unsupported httpd object)
 
 #### Linux
 ----------------------------
-You need to compile the Guido Engine library from the GUIDOLib project
+You need to compile and install the Guido Engine library prior compiling INScore.
 You can get the source code from git:
 
     > git clone https://github.com/grame-cncm/guidolib.git guidolib
@@ -50,7 +50,7 @@ You can get the source code from git:
     > make linux
     > sudo make -C linux install
 
-You need to compile the GuidoAR library from the GUIDOLib project
+You need to compile and install the GuidoAR library prior compiling INScore.
 You can get the source code from git:
 
     > git clone https://github.com/grame-cncm/guidoar.git guidoar
@@ -80,43 +80,42 @@ and that's all !!
 Note that MusicXML support makes use of dynamic link: it is available when a library with the 
 required entry point is found.
 
-Note for Windows platforms:
---------------------------
+**Note for Windows platforms**
+
 The project description is "Visual Studio xxx" oriented. Two scripts are describing the version of 
 Visual Studio that you use: 
-- vs-vers : that gives the full name of your Visual Studio version
-- vs-path : that gives the full path of your VisualStudio installation
-Another script named 'qt-arch' gives the architecture of the Qt version that you use. Values should 
+- `vs-vers` : that gives the full name of your Visual Studio version
+- `vs-path` : that gives the full path of your VisualStudio installation
+Another script named `qt-arch` gives the architecture of the Qt version that you use. Values should 
 be in 'Win32' or 'x64'
-These scripts are located in the build folder; You should customize these scripts accordingly.
+These scripts are located in the build folder; You should customize them accordingly.
 Note that these scripts are used by the Makefile only. You can skip them if you run qmake manually.
 Calling qmake and make requires to have unix like commands installed, which is provided by the
 MINGW environment.
 However, it should always be possible to compile using QTCreator and the .pro files included 
 in the build folder.
 
-Note for Android platform:
---------------------------
+**Note for Android platform**
+
 You need to have Qt for android and the Android SDK and NDK installed on your computer.
-You need to have the three following environnement variables :
+The three following environnement variables must be defined:
 ANDROID_NDK_ROOT = root path of android NDK
 ANDROID_SDK_ROOT = root path of android SDK
 ANDROID_HOME = root path of android SDK
 
-You can add these varaibles with this command and Linux and MacOS : 
-	> export ANDROID_NDK_ROOT=/myPath/To/NDK
-
-You need to have two alias of qt android binary file :
-	- an alias to qmake for android called qmake-android 
-	- an alias to androiddeployqt called androiddeployqt
+You need to have two scripts avaible from the command line:
+- `qmake-android` : create alias to qmake from your Qt android distribution somewhere in your PATH environment.
+- `androiddeployqt`: available from your Qt android distribution but not in the PATH by default
 
 To compile:
 	change to 'build' directory
-	> cd build
-	> make android [KEYSTOREPATH=XXX CERTIFICATEALIAS=YYY]
-The two variables KEYSTOREPATH and CERTIFICATEALIAS are optional to sign android application.
-	KEYSTOREPATH is the path of your keystorefile.
-	CERTIFICATEALIAS is the alias of the certificate.
+
+    > cd build
+    > make android [KEYSTOREPATH=XXX CERTIFICATEALIAS=YYY]
+
+The two variables `KEYSTOREPATH` and `CERTIFICATEALIAS` are optional but required to sign the android application.
+- `KEYSTOREPATH`  is the path of your keystorefile.
+- `CERTIFICATEALIAS` is the alias of the certificate.
 
 To install application on your device use :
 
@@ -124,10 +123,10 @@ To install application on your device use :
 
 You can also use qtcreator with the INScore.pro project to build and deploy INScore on android.
 
-Note for iOS platform:
---------------------------
-You need to have an alias of qt ios binary file :
-	- an alias to qmake for ios called qmake-ios 
+**Note for iOS platform**
+
+You need to have one script avaible from the command line:
+- `qmake-ios` : create alias to qmake from your Qt iOS distribution somewhere in your PATH environment.
 
 You can compile INScore for iOS with 
 
@@ -169,7 +168,6 @@ see at https://www.gnu.org/software/libmicrohttpd/ for the different options.
 Note that the http server works only on Linux and Mac OS.
 
 
-----------------------------
  Note about the Guido Font
 ----------------------------
 INScore is distributed as a standalone application and should work as is. 
