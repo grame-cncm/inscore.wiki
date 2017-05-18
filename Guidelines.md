@@ -5,23 +5,24 @@ Coding guidelines
 ------------------------
 ### Source code organisation
 The source code is located in the `src` folder, that is organised as follows:
-- guido2.ttf: the Guido font
-- inscore: the core library source code
-- inscoreviewer: the viewer source files
-- json: json support 
-- tests: various utilities for testing specific components
-- VoidView: a view that do nothing (used for memory leaks detection)
-- faustarch: faust architecture file (copy to avoid faust dependency)
-- imf: inscore xml export format (unfinished and obsolete)
-- libmapping: the mappings library
-- mobile: android and iOS sopecific files
-- QArchive: the archive utility
+- `guido2.ttf`: the Guido font
+- `inscore`: the core library source code
+- `inscoreviewer`: the viewer source files
+- `json`: json support 
+- `tests`: various utilities for testing specific components
+- `VoidView`: a view that do nothing (used for memory leaks detection)
+- `faustarch`: faust architecture file (copy to avoid faust dependency)
+- `imf`: inscore xml export format (unfinished and obsolete)
+- `libmapping`: the mappings library
+- `mobile`: android and iOS sopecific files
+- `QArchive`: the archive utility
 
 ------------------------
 ### INScore architecture
 INScore is based on a MVC architecture: 
 - objects of the model are located in the `inscore/model` folder
 - objects of the view are located in the `inscore/view` folder
+
 Update of the model and propagation to the view is in charge of the `inscore/controller/IGlue` object.
 
 
