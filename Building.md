@@ -79,7 +79,7 @@ and that's all !!
 Note that MusicXML support makes use of dynamic link: it is available when a library with the 
 required entry point is found.
 
-**Note for Windows platforms**
+### Note for Windows platforms
 ----------------------------
 The project description is "Visual Studio xxx" oriented. Two scripts are describing the version of 
 Visual Studio that you use: 
@@ -94,7 +94,7 @@ MINGW environment.
 However, it should always be possible to compile using QTCreator and the .pro files included 
 in the build folder.
 
-**Note for Android platform**
+### Note for Android platform
 ----------------------------
 You need to have Qt for android and the Android SDK and NDK installed on your computer.
 The three following environnement variables must be defined:
@@ -122,7 +122,7 @@ To install application on your device use :
 
 You can also use qtcreator with the INScore.pro project to build and deploy INScore on android.
 
-**Note for iOS platform**
+### Note for iOS platform
 ----------------------------
 You need to have one script avaible from the command line:
 - `qmake-ios` : create alias to qmake from your Qt iOS distribution somewhere in your PATH environment.
@@ -138,14 +138,14 @@ You can also use qtcreator with the INScore.pro project to build and deploy INSc
 ----------------------------------------------------------------------
 # Resolving the optional external dependencies
 
-MusicXML support
+### MusicXML support
 ----------------------------
 You should get the MusicXML library version 2.0 or later from GitHub:
 	https://github.com/dfober/libmusicxml
 The library is not required to compile the INScore project, nor to run the INScore viewer. 
 When the library is not present, MusicXML support is not available.
 
-Faust Compiler support
+### Faust Compiler support
 ----------------------------
 You should get the branch faust2 of libfaust development branch from git : 
 
@@ -159,14 +159,14 @@ To compile libfaust library do the following:
     > sudo make install-dynamic
 
 
-Http server support
+### Http server support
 ----------------------------
 You should install libmicrohttpd library (a GNU project) on your computer.
 see at https://www.gnu.org/software/libmicrohttpd/ for the different options.
 Note that the http server works only on Linux and Mac OS.
 
 
-Note about the Guido Font
+### Note about the Guido Font
 ----------------------------
 INScore is distributed as a standalone application and should work as is. 
 However, depending on your platform and on your operating system version, it may fail to load 
