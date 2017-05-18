@@ -8,7 +8,6 @@ INScore is based on a MVC architecture... (to be completed)
 
 
 ### Coding rules
-The current code base inherits from years of development and most of the algorithms have been designed before the advent of C++ and standard libraries. Thus, it doesn't generally follows the rules below, which doesn't prevent to improve it in this direction.
 - class names: use the upper camel case convention
 - method names: use the lower camel case convention
 - fields names: must start with `f` and use next the camel case convention
