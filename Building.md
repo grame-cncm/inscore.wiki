@@ -57,6 +57,12 @@ You can get the source code from git:
     > make 
     > sudo make -C linux install
 
+### Http server support
+----------------------------
+You should install libmicrohttpd library (a GNU project) on your computer.
+see at https://www.gnu.org/software/libmicrohttpd/ for the different options.
+Note that the http server is supported only on Linux and Mac OS.
+
 ----------------------------------------------------------------------
 # Compiling INScore
 
@@ -159,13 +165,6 @@ To compile libfaust library do the following:
     > git checkout faust2	
     > make dynamic
     > sudo make install-dynamic
-
-
-### Http server support
-----------------------------
-You should install libmicrohttpd library (a GNU project) on your computer.
-see at https://www.gnu.org/software/libmicrohttpd/ for the different options.
-Note that the http server works only on Linux and Mac OS.
 
 
 ### Note about the Guido Font
