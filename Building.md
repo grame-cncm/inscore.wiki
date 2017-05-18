@@ -133,7 +133,7 @@ You can also use qtcreator with the INScore.pro project to build and deploy INSc
 You need to have one script avaible from the command line:
 - `qmake-ios` : create alias to qmake from your Qt iOS distribution somewhere in your PATH environment.
 
-You can compile INScore for iOS with 
+To compile:
 	change to 'build' directory
 
     > cd build
