@@ -8,11 +8,11 @@ Coding guidelines
 
 ------------------------
 ### Source code organisation
-The source code is located in the `src` folder, that is organised as follows:
+The source code is located in the `src` folder. It is organised as follows:
 - `guido2.ttf`: the Guido font
 - `inscore`: the core library source code
 - `inscoreviewer`: the viewer source files
-- `json`: json support 
+- `json`: [json](http://json.org/) support 
 - `tests`: various utilities for testing specific components
 - `VoidView`: a view that do nothing (used for memory leaks detection)
 - `faustarch`: faust architecture file (copy to avoid faust dependency)
@@ -36,12 +36,14 @@ Messages are distributed to objects according to their OSC address.
 Objects of the model are represented as a tree that reflects the OSC address space.
 
 
+------------------------
 ### Coding rules
 - class names: use the upper camel case convention
 - method names: use the lower camel case convention
 - fields names: must start with `f` and use next the camel case convention
 - constants: must start with `k` and use next the camel case convention
 
+------------------------
 ### Recommendations
 - Expose class fields and methods only when necessary. The public section of a class should reflect it's services only and not it's internal implementation. The protected section should reflect behaviors shared at inheritance level only. And otherwise, make everything private as much as possible.
 - Don't use the *friend* attribute
