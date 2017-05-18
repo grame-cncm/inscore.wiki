@@ -14,7 +14,7 @@ The source code is located in the `src` folder, that is organised as follows:
 - `faustarch`: faust architecture file (copy to avoid faust dependency)
 - `imf`: inscore xml export format (unfinished and obsolete)
 - `libmapping`: the mappings library
-- `mobile`: android and iOS sopecific files
+- `mobile`: android and iOS specific files
 - `QArchive`: the archive utility
 
 ------------------------
@@ -24,6 +24,10 @@ INScore is based on a MVC architecture:
 - objects of the view are located in the `inscore/view` folder
 
 Update of the model and propagation to the view is in charge of the `inscore/controller/IGlue` object.
+It is processed by a time task that runs by default every 10 ms. 
+
+INScore messages are implemented in `inscore/controller`, the parser is located in `inscore/ITLParser`. 
+Incoming messages are pushed on a stack to be processed asynchronously by the time task. 
 
 
 
