@@ -1,6 +1,10 @@
 
 Coding guidelines
 ======================================================================
+- [Source code organisation](#source-code-organisation)
+- [INScore architecture](#inscore-architecture)
+- [Coding rules](#coding-rules)
+- [Recommendations](#recommendations)
 
 ------------------------
 ### Source code organisation
@@ -28,7 +32,8 @@ It is processed by a time task that runs by default every 10 ms.
 
 INScore messages are implemented in `inscore/controller`, the parser is located in `inscore/ITLParser`. 
 Incoming messages are pushed on a stack to be processed asynchronously by the time task. 
-
+Messages are distributed to objects according to their OSC address. 
+Objects of the model are represented as a tree that reflects the OSC address space.
 
 
 ### Coding rules
