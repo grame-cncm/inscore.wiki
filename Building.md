@@ -11,13 +11,15 @@ The INScore project depends on external libraries:
  - optionally: 
      - the MusicXML library  (see http://libmusicxml.sourceforge.net) when you want to support the MusicXMl format.
 
-The present document describes how to compile the INScore projects. 
-It starts describing how to resolve the required external dependencies.
-The next section explains how to compile the INScore project.
-The last section describes how to resolve the optional external dependencies.
+The present document describes how to compile the INScore project. 
+It is organized as follows:
+
+-   [Resolving the required external dependencies](#resolving-the-required-external-dependencies).
+-   [Compiling the INScore project](#compiling-inscore).
+-   [Resolving the optional external dependencies](#resolving-the-optional-external-dependencies).
 
 ----------------------------------------------------------------------
-### Resolving the required external dependencies
+# Resolving the required external dependencies.
 ----------------------------------------------------------------------
 
 #### All platform
@@ -57,7 +59,7 @@ You can get the source code from git:
     > sudo make -C linux install
 
 ----------------------------------------------------------------------
-### Compiling INScore
+# Compiling INScore
 ----------------------------------------------------------------------
 The INScore project relies on qmake, a cross-platform, open-source build system provided with Qt.
 The build folder contains the project description and is used to generate native projects. 
@@ -136,7 +138,7 @@ Use XCode to deploy the application on your device.
 You can also use qtcreator with the INScore.pro project to build and deploy INScore on iOS.
 
 ----------------------------------------------------------------------
-### Resolving the optional external dependencies
+# Resolving the optional external dependencies
 ----------------------------------------------------------------------
 
 MusicXML support
@@ -167,15 +169,17 @@ see at https://www.gnu.org/software/libmicrohttpd/ for the different options.
 Note that the http server works only on Linux and Mac OS.
 
 
-======================================================
+----------------------------
  Note about the Guido Font
-======================================================
+----------------------------
 INScore is distributed as a standalone application and should work as is. 
 However, depending on your platform and on your operating system version, it may fail to load 
 the music font correctly. The symptom is strange glyphs when you display symbolic music notation.
 To solve the problem, you have to install the font manually:
- - the music font file is 'guido2.ttf', it is located along the application
- - to install double click the guido2.ttf file. On most of the systems, a font manager will open that contains an install button.
+
+ - the music font file is `guido2.ttf`, it is located along the application
+ - to install double click the `guido2.ttf` file. On most of the systems, a font manager will open that contains an install button.
+
 Note also that to update an existing font file, it is safer to uninstall the previous version before installing the new one.
 
 ----------------------------
