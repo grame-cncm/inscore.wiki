@@ -20,7 +20,6 @@ It is organized as follows:
 
 ----------------------------------------------------------------------
 # Resolving the required external dependencies.
-----------------------------------------------------------------------
 
 #### All platform
 ----------------------------
@@ -60,7 +59,7 @@ You can get the source code from git:
 
 ----------------------------------------------------------------------
 # Compiling INScore
-----------------------------------------------------------------------
+
 The INScore project relies on qmake, a cross-platform, open-source build system provided with Qt.
 The build folder contains the project description and is used to generate native projects. 
 It contains also a makefile that call qmake to generate the native projects (XCode on MacOS, 
@@ -81,7 +80,7 @@ Note that MusicXML support makes use of dynamic link: it is available when a lib
 required entry point is found.
 
 **Note for Windows platforms**
-
+----------------------------
 The project description is "Visual Studio xxx" oriented. Two scripts are describing the version of 
 Visual Studio that you use: 
 - `vs-vers` : that gives the full name of your Visual Studio version
@@ -96,7 +95,7 @@ However, it should always be possible to compile using QTCreator and the .pro fi
 in the build folder.
 
 **Note for Android platform**
-
+----------------------------
 You need to have Qt for android and the Android SDK and NDK installed on your computer.
 The three following environnement variables must be defined:
 ANDROID_NDK_ROOT = root path of android NDK
@@ -124,7 +123,7 @@ To install application on your device use :
 You can also use qtcreator with the INScore.pro project to build and deploy INScore on android.
 
 **Note for iOS platform**
-
+----------------------------
 You need to have one script avaible from the command line:
 - `qmake-ios` : create alias to qmake from your Qt iOS distribution somewhere in your PATH environment.
 
@@ -138,7 +137,6 @@ You can also use qtcreator with the INScore.pro project to build and deploy INSc
 
 ----------------------------------------------------------------------
 # Resolving the optional external dependencies
-----------------------------------------------------------------------
 
 MusicXML support
 ----------------------------
@@ -168,7 +166,7 @@ see at https://www.gnu.org/software/libmicrohttpd/ for the different options.
 Note that the http server works only on Linux and Mac OS.
 
 
- Note about the Guido Font
+Note about the Guido Font
 ----------------------------
 INScore is distributed as a standalone application and should work as is. 
 However, depending on your platform and on your operating system version, it may fail to load 
