@@ -5,7 +5,7 @@ Compiling the INScore project
 The INScore project depends on external libraries:
  - the Qt framework version 5.3 or later (see https://www.qt.io/)
  - the GuidoEngine version 1.60 or greater (see https://github.com/grame-cncm/guidolib)
- - the GuidoAR version 1.00 or greater (see https://github.com/grame-cncm/guidolib)
+ - the GuidoAR version 1.00 or greater (see https://github.com/grame-cncm/guidoar)
  - the libmicrohttpd library (see https://www.gnu.org/software/libmicrohttpd/)
  - the oscpack library (included in the INScore repository)
  - optionally: 
