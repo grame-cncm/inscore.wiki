@@ -5,7 +5,7 @@ Compiling the INScore project
 The INScore project depends on external libraries:
  - the Qt framework version 5.3 or later (see https://www.qt.io/)
  - the GuidoEngine version 1.60 or greater (see https://github.com/grame-cncm/guidolib)
- - the GuidoAR version 1.00 or greater (see https://github.com/grame-cncm/guidolib)
+ - the GuidoAR library version 1.00 or greater (see https://github.com/grame-cncm/guidoar)
  - the libmicrohttpd library (see https://www.gnu.org/software/libmicrohttpd/)
  - the oscpack library (included in the INScore repository)
  - optionally: 
@@ -41,13 +41,15 @@ libmicrohttpd is (not yet) required for windows (yet unsupported httpd object)
 
 #### Linux
 ----------------------------
+In addition to the Qt Framework, you need to install the `qtgstreamer-plugins-qt5` to support video objects.
+
 You need to compile and install the Guido Engine library prior compiling INScore.
 You can get the source code from git:
 
     > git clone https://github.com/grame-cncm/guidolib.git guidolib
     > cd /your_path_to_the_guido_project/build
-    > make linux
-    > sudo make -C linux install
+    > make 
+    > sudo make install
 
 You need to compile and install the GuidoAR library prior compiling INScore.
 You can get the source code from git:
@@ -87,18 +89,16 @@ required entry point is found.
 
 ### Note for Windows
 ----------------------------
-The project description is "Visual Studio xxx" oriented. Two scripts are describing the version of 
-Visual Studio that you use: 
-- `vs-vers` : that gives the full name of your Visual Studio version
-- `vs-path` : that gives the full path of your VisualStudio installation
-Another script named `qt-arch` gives the architecture of the Qt version that you use. Values should 
-be in 'Win32' or 'x64'
-These scripts are located in the build folder; You should customize them accordingly.
-Note that these scripts are used by the Makefile only. You can skip them if you run qmake manually.
-Calling qmake and make requires to have unix like commands installed, which is provided by the
-MINGW environment.
-However, it should always be possible to compile using QTCreator and the .pro files included 
-in the build folder.
+A Windows specific script named `Make.bat` is provided. You should call it with your Visual Studio environment set (e.g. `MSBuild Command Prompt for VS2015`).
+
+#### Usage:
+
+- Make.bat (without argument): compiles INScore
+- Make.bat **qmake**: generates the VS project using qmake
+- Make.bat **dlls**: copy the dependant dlls (required to run)
+- Make.bat **deploy**: call windeployqt (required to distribute)
+- Make.bat **help**: show this help
+
 
 ### Note for Android
 ----------------------------
@@ -149,22 +149,34 @@ You can also use qtcreator with the INScore.pro project to build and deploy INSc
 ### MusicXML support
 ----------------------------
 You should get the MusicXML library version 2.0 or later from GitHub:
-	https://github.com/dfober/libmusicxml
+
+    > git clone https://github.com/grame-cncm/libmusicxml.git
+
+then
+
+    > cd libmusicxml/build
+    > make
+    > sudo make install
+
 The library is not required to compile the INScore project, nor to run the INScore viewer. 
 When the library is not present, MusicXML support is not available.
 
 ### Faust Compiler support
 ----------------------------
-You should get the branch faust2 of libfaust development branch from git : 
+Faust has evolved a lot since the INScore support has been designed. It's likely that the implementation is not compatible with the current version. It remains to be checked.
 
-    > git clone git://git.code.sf.net/p/faudiostream/code faudiostream-code
+You should get the faust development branch from git : 
 
-To compile libfaust library do the following:
+    > git clone https://github.com/grame-cncm/faust.git
 
-    > cd faudiostream-code
-    > git checkout faust2	
-    > make dynamic
-    > sudo make install-dynamic
+To compile the libfaust library do the following:
+
+    > cd faust
+    > make
+    > sudo make install
+
+The library is not required to compile the INScore project, nor to run the INScore viewer. 
+When the library is not present, Faust objects are not available.
 
 
 ### Note about the Guido Font
