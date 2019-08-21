@@ -59,9 +59,9 @@ You can get the source code from git:
     > make 
     > sudo make -C linux install
 
-### Http server support
+### Http server
 ----------------------------
-You should install libmicrohttpd library (a GNU project) on your computer.
+You should install `libmicrohttpd` library (a GNU project) on your computer.
 see at https://www.gnu.org/software/libmicrohttpd/ for the different options.
 Note that the http server is supported only on Linux and Mac OS.
 
