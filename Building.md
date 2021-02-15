@@ -2,23 +2,23 @@
 Compiling the INScore project
 ======================================================================
 
-The INScore project depends on external libraries:
- - the Qt framework version 5.3 or later (see https://www.qt.io/)
- - the GuidoEngine version 1.60 or greater (see https://github.com/grame-cncm/guidolib)
- - the GuidoAR library version 1.00 or greater (see https://github.com/grame-cncm/guidoar)
- - the libmicrohttpd library (see https://www.gnu.org/software/libmicrohttpd/)
- - the oscpack library (included in the INScore repository)
- - optionally: 
-     - the MusicXML library  (see https://github.com/grame-cncm/libmusicxml) when you want to support the MusicXMl format.
+## Prerequisites
+
+ - you must have [Qt](https://www.qt.io/) version 5.11 or later installed
+ - you must have [cmake](https://cmake.org) version 3.6.0 or greater installed.
+ - you must have [libmicrohttpd](https://www.gnu.org/software/libmicrohttpd/) installed.
 
 The present document describes how to compile the INScore project. 
+
+<!-- 
 It is organized as follows:
 
--   [Resolving the required external dependencies](#resolving-the-required-external-dependencies).
 -   [Compiling the INScore project](#compiling-inscore).
 -   [Resolving the optional external dependencies](#resolving-the-optional-external-dependencies).
+-   [Platform dependent notes](#platform-dependent-notes).
+ -->
 
-----------------------------------------------------------------------
+<!-- 
 # Resolving the required external dependencies.
 
 #### All platform
@@ -64,42 +64,53 @@ You can get the source code from git:
 You should install `libmicrohttpd` library (a GNU project) on your computer.
 see at https://www.gnu.org/software/libmicrohttpd/ for the different options.
 Note that the http server is supported only on Linux and Mac OS.
+ -->
 
 ----------------------------------------------------------------------
-# Compiling INScore
+## Compiling
 
-The INScore project relies on qmake, a cross-platform, open-source build system provided with Qt.
-The build folder contains the project description and is used to generate native projects. 
-It contains also a makefile that call qmake to generate the native projects (XCode on MacOS, 
-Visual Studio on Windows, Makefiles on linux) and compiles the projects in 'release' mode.
-You should resolve the external dependencies prior running make.
-
-It's always possible to switch to native environment and to compile using native IDE instead of 
-command line (always usefull in dev phase).
+The INScore build system relies on 'make' and [cmake](https://cmake.org)
+The 'build' folder contains a 'Makefile' that call 'cmake' to generate the native projects and to compile in 'release' mode.
 
 To compile:
-
+~~~~~~~~~~
     > cd build
     > make
+~~~~~~~~~~
 
 and that's all !!
 
-Note that MusicXML support makes use of dynamic link: it is available when a library with the 
-required entry point is found.
+Want to get more control over the build process?
+~~~~~~~~~~
+    > make help
+~~~~~~~~~~
+
+Of course, if you are comfortable with 'cmake', you can always directly call 'cmake' commands.
+
+### Warning
+Don't run the 'cmake' commands from the 'build' folder, it'll overwrite the Makefile. In case you do so, you can restore the Makefile using
+~~~~~~~~~~
+    > git checkout Makefile
+~~~~~~~~~~
+
 
 ### Note for Windows
-----------------------------
-A Windows specific script named `Make.bat` is provided. You should call it with your Visual Studio environment set (e.g. `MSBuild Command Prompt for VS2015`).
+On Windows, a specific script named 'Make.bat' provides services roughly equivalent to the 'Makefile'. Just replace 'make' with 'make.bat' on the above instructions.
 
-#### Usage:
+### INScore external modules
 
-- Make.bat (without argument): compiles INScore
-- Make.bat **qmake**: generates the VS project using qmake
-- Make.bat **dlls**: copy the dependant dlls (required to run)
-- Make.bat **deploy**: call windeployqt (required to distribute)
-- Make.bat **help**: show this help
+The INScore project depends on external libraries:
+ - the [GuidoEngine](https://github.com/grame-cncm/guidolib) library: included as submodule
+ - the [GuidoAR](https://github.com/grame-cncm/guidoar) library: included as submodule
+ - the [MusicXML](https://github.com/grame-cncm/libmusicxml) library: included as submodule
+ - the [oscpack](https://github.com/RossBencina/oscpack) library (included in the INScore repository)
+
+Note that MusicXML support makes use of dynamic link: it is available only when a library with the 
+required entry point is found.
 
 
+
+<!-- 
 ### Note for Android
 ----------------------------
 You need to have Qt for android and the Android SDK and NDK installed on your computer.
@@ -127,7 +138,9 @@ To install application on your device use :
     > make androidInstall
 
 You can also use qtcreator with the INScore.pro project to build and deploy INScore on android.
+ -->
 
+<!-- 
 ### Note for iOS
 ----------------------------
 You need to have one script avaible from the command line:
@@ -142,41 +155,7 @@ To compile:
 Use XCode to deploy the application on your device.
 
 You can also use qtcreator with the INScore.pro project to build and deploy INScore on iOS.
-
-----------------------------------------------------------------------
-# Resolving the optional external dependencies
-
-### MusicXML support
-----------------------------
-You should get the MusicXML library version 2.0 or later from GitHub:
-
-    > git clone https://github.com/grame-cncm/libmusicxml.git
-
-then
-
-    > cd libmusicxml/build
-    > make
-    > sudo make install
-
-The library is not required to compile the INScore project, nor to run the INScore viewer. 
-When the library is not present, MusicXML support is not available.
-
-### Faust Compiler support
-----------------------------
-Faust has evolved a lot since the INScore support has been designed. It's likely that the implementation is not compatible with the current version. It remains to be checked.
-
-You should get the faust development branch from git : 
-
-    > git clone https://github.com/grame-cncm/faust.git
-
-To compile the libfaust library do the following:
-
-    > cd faust
-    > make
-    > sudo make install
-
-The library is not required to compile the INScore project, nor to run the INScore viewer. 
-When the library is not present, Faust objects are not available.
+ -->
 
 
 ### Note about the Guido Font
